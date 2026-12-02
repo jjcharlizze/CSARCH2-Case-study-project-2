@@ -13,10 +13,34 @@
 
 ## Screenshots & Test Cases
 
-### Normal Cases
-- **[Test Case Name / Input]:**
-  ![Test Case Description](screenshots/[filename].png)
+<details>
+<summary><b>Feature 1: Decimal to Binary64</b></summary>
 
-### Special & Edge Cases
-- **[Test Case Name / Input (e.g., $\pm 0$, $\pm \infty$, NaN, subnormal, ties-to-even)]:**
-  ![Test Case Description](screenshots/[filename].png)
+#### Normal Cases
+| Input | Result |
+|-------|--------|
+| `-12.375` | <img src="screenshots/conv_neg_12_375.png" width="350"> |
+| `0.1` (rounded) | <img src="screenshots/conv_0_1.png" width="350"> |
+
+#### Special & Edge Cases
+| Input | Result |
+|-------|--------|
+| `-0` (±0) | <img src="screenshots/conv_zero.png" width="350"> |
+| `inf` (±∞) | <img src="screenshots/conv_inf.png" width="350"> |
+| `nan` | <img src="screenshots/conv_nan.png" width="350"> |
+
+</details>
+
+<details>
+<summary><b>Feature 2: Rounding Methods</b></summary>
+
+(same layout)
+
+</details>
+
+<details>
+<summary><b>Feature 3: GRS Arithmetic</b></summary>
+
+(same layout)
+
+</details>
