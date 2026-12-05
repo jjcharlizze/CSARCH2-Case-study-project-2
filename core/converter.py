@@ -154,7 +154,7 @@ def decimal_to_binary64(decimal_input: str) -> ConversionResult:
         steps.append("Step 2: Convert |x| to binary (expansion too long to display, skipped).")
 
     if e < EMIN:
-        steps.append(f"Step 3: |x| is below 2^{EMIN}, so it is subnormal: use exponent {EMIN} and a leading 0 instead of 1.")
+        steps.append(f"Step 3: |x| is below 2^{EMIN}, so it is denormalized: use exponent {EMIN} and a leading 0 instead of 1.")
         e = EMIN
     else:
         steps.append(f"Step 3: Normalize: 2^{e} <= |x| < 2^{e + 1}, so |x| = 1.xxx x 2^{e}")
@@ -172,7 +172,7 @@ def decimal_to_binary64(decimal_input: str) -> ConversionResult:
         steps.append(f"        Exponent {e} exceeds {EMAX} -> overflow.")
         return build_result(sign, 0x7FF, 0, f"Overflow: too large for binary64, becomes {sign_name.lower()} infinity.", steps)
 
-    # exponent field stays 0 for subnormals (no hidden 1)
+    # exponent field stays 0 for denormalized numbers (no hidden 1)
     exp_field = e + BIAS if mant >= HIDDEN else 0
     frac = mant & FRAC_MASK
 
@@ -186,5 +186,5 @@ def decimal_to_binary64(decimal_input: str) -> ConversionResult:
     if mant == 0:
         special = "Underflow: too small for binary64, rounds to zero."
     elif exp_field == 0:
-        special = "Subnormal (denormalized) number."
+        special = "Denormalized number."
     return build_result(sign, exp_field, frac, special, steps)

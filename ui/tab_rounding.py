@@ -3,6 +3,7 @@
 import streamlit as st
 
 from core.rounding import round_value
+from ui.layout import ROUND_NUMBER_WIDTH, SELECT_WIDTH, TARGET_DIGITS_WIDTH
 
 
 def render_rounding_tab() -> None:
@@ -10,18 +11,18 @@ def render_rounding_tab() -> None:
     st.subheader("Rounding Methods")
     st.caption("Compare chopping, round-up, round-down, and round-to-nearest ties-to-even.")
 
-    col1, col2 = st.columns([2, 1])
-    with col1:
+    with st.container(horizontal=True):
         value_input = st.text_input(
             "Input Number",
             placeholder="e.g., 3.14159 or 1.01101",
             key="round_value_input",
+            width=ROUND_NUMBER_WIDTH,
         )
-    with col2:
         input_format = st.selectbox(
             "Input Format",
             options=["decimal", "binary"],
             key="round_input_format",
+            width=SELECT_WIDTH,
         )
 
     target_digits = st.number_input(
@@ -31,6 +32,7 @@ def render_rounding_tab() -> None:
         value=4,
         step=1,
         key="round_target_digits",
+        width=TARGET_DIGITS_WIDTH,
     )
 
     if st.button("Round", type="primary", key="round_submit"):

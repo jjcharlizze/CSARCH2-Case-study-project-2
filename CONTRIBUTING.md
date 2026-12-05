@@ -36,4 +36,5 @@
   - `tab_rounding.py` — Tab 2 UI
   - `tab_arithmetic.py` — Tab 3 UI
 - `tests/` — Unit tests (`test_converter.py`, `test_rounding.py`, `test_arithmetic.py`)
+- `screenshots/` — Screenshots of test cases
 - `render.yaml` — Render deployment configuration

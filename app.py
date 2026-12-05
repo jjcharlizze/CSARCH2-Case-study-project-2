@@ -2,14 +2,16 @@
 
 import streamlit as st
 
+from ui.layout import apply_page_layout
 from ui.tab_arithmetic import render_arithmetic_tab
 from ui.tab_converter import render_converter_tab
 from ui.tab_rounding import render_rounding_tab
 
 st.set_page_config(
     page_title="Machine 3: Binary 64-bit Floating-Point Machine",
-    layout="wide",
+    layout="centered",
 )
+apply_page_layout()
 
 st.title("Machine 3: Binary 64-bit Floating-Point Machine")
 st.caption("IEEE 754 Binary Double-Precision Operations — Group 3")

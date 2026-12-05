@@ -75,15 +75,15 @@ def test_zero_infinity_and_nan(text: str, expected: str, label: str) -> None:
 @pytest.mark.parametrize(
     "text,expected",
     [
-        ("4.9406564584124654e-324", "0000000000000001"),  # smallest subnormal
-        ("2.2250738585072009e-308", "000FFFFFFFFFFFFF"),  # largest subnormal
+        ("4.9406564584124654e-324", "0000000000000001"),  # smallest denormalized
+        ("2.2250738585072009e-308", "000FFFFFFFFFFFFF"),  # largest denormalized
     ],
 )
-def test_subnormals(text: str, expected: str) -> None:
+def test_denormalized(text: str, expected: str) -> None:
     result = decimal_to_binary64(text)
     assert result.hexadecimal == expected
     assert result.exponent_bits == "00000000000"
-    assert "Subnormal" in result.special_case
+    assert "Denormalized" in result.special_case
 
 
 @pytest.mark.parametrize(
@@ -111,7 +111,7 @@ def test_overflow_and_underflow(text: str, expected: str, word: str) -> None:
         "9007199254740995",  # exact tie, rounds up to the even neighbour
         "2.2250738585072013e-308",  # rounds up into the smallest normal
         "1.7976931348623159e308",  # just past the largest double
-        "1e-310",  # subnormal that needs rounding
+        "1e-310",  # denormalized that needs rounding
     ],
 )
 def test_rounding_edge_cases(text: str) -> None:
