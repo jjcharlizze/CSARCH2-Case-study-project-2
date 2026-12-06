@@ -45,6 +45,28 @@
 <details>
 <summary><b>Feature 3: GRS Arithmetic</b></summary>
 
-(same layout)
+#### Normal Cases
+| Format  | Operation                        | Operands                                | Result                                                    |
+| ------- | -------------------------------- | --------------------------------------- | --------------------------------------------------------- |
+| Decimal | Addition                         | `1.5` + `2.25`                          | <img src="screenshots/arith_dec_add.png" width="350">     |
+| Decimal | Addition (effective subtraction) | `1.0` + `-0.875`                        | <img src="screenshots/arith_dec_sub.png" width="350">     |
+| Decimal | Addition (GRS rounding)          | `1.0` + `1.1102230246251568e-16`        | <img src="screenshots/arith_dec_add_grs.png" width="350"> |
+| Hex     | Addition                         | `3FF8000000000000` + `4002000000000000` | <img src="screenshots/arith_hex_add.png" width="350">     |
+| Decimal | Multiplication                   | `1.5` × `-2.25`                         | <img src="screenshots/arith_dec_mul.png" width="350">     |
+| Hex     | Multiplication                   | `4028000000000000` × `3FE0000000000000` | <img src="screenshots/arith_hex_mul.png" width="350">     |
+
+#### Special & Edge Cases
+| Case                      | Operands            | Result                                                     |
+| ------------------------- | ------------------- | ---------------------------------------------------------- |
+| Exact cancellation (`+0`) | `1.5` + `-1.5`      | <img src="screenshots/arith_cancel_zero.png" width="350">  |
+| Signed zero (`-0`)        | `-0` + `-0`         | <img src="screenshots/arith_neg_zero.png" width="350">     |
+| Denormalized result       | `1e-308` × `1e-10`  | <img src="screenshots/arith_denorm.png" width="350">       |
+| Underflow to zero         | `1e-200` × `1e-200` | <img src="screenshots/arith_underflow.png" width="350">    |
+| Overflow to `+∞`          | `1e308` + `1e308`   | <img src="screenshots/arith_overflow_pos.png" width="350"> |
+| Overflow to `-∞`          | `-1e200` × `1e200`  | <img src="screenshots/arith_overflow_neg.png" width="350"> |
+| Infinity                  | `inf` + `5`         | <img src="screenshots/arith_inf.png" width="350">          |
+| Invalid (`∞ - ∞` → `NaN`) | `inf` + `-inf`      | <img src="screenshots/arith_inf_nan.png" width="350">      |
+| Invalid (`0 × ∞` → `NaN`) | `0` × `inf`         | <img src="screenshots/arith_zero_inf_nan.png" width="350"> |
+| NaN propagation           | `nan` + `1`         | <img src="screenshots/arith_nan.png" width="350">          |
 
 </details>
