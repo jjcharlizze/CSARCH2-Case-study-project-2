@@ -30,6 +30,7 @@ class ArithmeticResult:
 
 
 def _parse_operand(text: str, input_format: OperandFormat) -> int:
+    """Parse a decimal or 16-digit hexadecimal operand into a 64-bit integer."""
     if input_format == "decimal":
         return int(decimal_to_binary64(text).hexadecimal, 16)
 
@@ -47,6 +48,7 @@ class Operand:
 
 
 def _decode_operand(bits: int) -> Operand:
+    """Decode a 64-bit integer into an Operand with sign, kind, exponent, and significand."""
     sign = bits >> 63
     exponent_field = (bits >> FRAC_BITS) & 0x7FF
     fraction = bits & FRAC_MASK
@@ -63,10 +65,12 @@ def _decode_operand(bits: int) -> Operand:
 
 
 def _pack_bits(sign: int, exp_field: int, frac: int) -> int:
+    """Pack sign, 11-bit biased exponent, and 52-bit fraction into a 64-bit integer."""
     return (sign << 63) | (exp_field << FRAC_BITS) | frac
 
 
 def _format_result(bits: int, steps: list[str], special_case: str | None = None) -> ArithmeticResult:
+    """Format a 64-bit IEEE 754 result into spaced binary, hex, decimal, and bit fields."""
     binary = f"{bits:064b}"
     value = struct.unpack(">d", bits.to_bytes(8, "big"))[0]
 
