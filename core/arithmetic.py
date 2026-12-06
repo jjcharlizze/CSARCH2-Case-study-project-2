@@ -5,7 +5,7 @@ import struct
 
 from dataclasses import dataclass, field
 from typing import Literal
-from core.converter import (BIAS, EMIN, FRAC_BITS, FRAC_MASK, HIDDEN, decimal_to_binary64,)
+from core.converter import (BIAS, EMAX, EMIN, FRAC_BITS, FRAC_MASK, HIDDEN, decimal_to_binary64,)
 
 OperandFormat = Literal["decimal", "hex"]
 OperationType = Literal["addition", "multiplication"]
@@ -73,7 +73,74 @@ def _format_result(bits: int, steps: list[str], special_case: str | None = None,
 
 def _add_grs(a: Operand, b: Operand) -> ArithmeticResult:
     """Add two Binary64 operands and record the GRS steps."""
-    raise NotImplementedError("GRS addition is not implemented yet.")
+    steps: list[str] = []
+
+    if a.kind == "nan" or b.kind == "nan" or (a.kind == b.kind == "infinity" and a.sign != b.sign):
+        steps.append("A NaN operand or opposite infinities produce NaN.")
+        return _format_result(0x7FF8000000000000, steps, "NaN")
+
+    if a.kind == "infinity" or b.kind == "infinity":
+        infinity = a if a.kind == "infinity" else b
+        steps.append("The infinite operand determines the result.")
+        bits = (infinity.sign << 63) | 0x7FF0000000000000
+        return _format_result(bits, steps, "Infinity")
+
+    assert a.exponent is not None and b.exponent is not None
+    assert a.significand is not None and b.significand is not None
+
+    #express the operands in the same exponent, then add the signed significands
+    aligned_exponent = max(a.exponent, b.exponent)
+    power = min(a.exponent, b.exponent) - FRAC_BITS
+    left = a.significand << (a.exponent - FRAC_BITS - power)
+    right = b.significand << (b.exponent - FRAC_BITS - power)
+    total = (-left if a.sign else left) + (-right if b.sign else right)
+
+    steps.append(f"Align the operands at exponent {aligned_exponent}.")
+    steps.append(f"Add the signed significands: exact sum = {total} * 2^{power}.")
+
+    if total == 0:
+        sign = a.sign & b.sign if a.kind == b.kind == "zero" else 0
+        steps.append("The exact sum is zero.")
+        return _format_result(sign << 63, steps, "Zero")
+
+    sign = int(total < 0)
+    magnitude = abs(total)
+    exponent = max(EMIN, power + magnitude.bit_length() - 1)
+    shift = exponent - FRAC_BITS - power
+    guard = round_bit = sticky = 0
+
+    if shift <= 0:
+        kept = magnitude << -shift
+    else:
+        kept, discarded = divmod(magnitude, 1 << shift)
+        guard = discarded >> (shift - 1)
+        if shift >= 2:
+            round_bit = (discarded >> (shift - 2)) & 1
+        if shift > 2:
+            sticky = int(bool(discarded & ((1 << (shift - 2)) - 1)))
+
+    steps.append(f"Normalize using exponent {exponent}.")
+    steps.append(f"Guard = {guard}, Round = {round_bit}, Sticky = {sticky}.")
+
+    if guard and (round_bit or sticky or (kept & 1)):
+        kept += 1
+        steps.append("Round to nearest, ties to even: increment the significand.")
+    else:
+        steps.append("Round to nearest, ties to even: keep the significand.")
+
+    if kept == HIDDEN << 1:
+        kept >>= 1
+        exponent += 1
+        steps.append(f"Rounding carried into a new bit. Exponent becomes {exponent}.")
+
+    if exponent > EMAX:
+        steps.append("The exponent exceeds the Binary64 range.")
+        return _format_result((sign << 63) | 0x7FF0000000000000, steps, "Overflow")
+
+    exponent_field = exponent + BIAS if kept >= HIDDEN else 0
+    bits = (sign << 63) | (exponent_field << FRAC_BITS) | (kept & FRAC_MASK)
+    special_case = "Denormalized number" if exponent_field == 0 else None
+    return _format_result(bits, steps, special_case)
 
 
 # --- GRS multiplication ---

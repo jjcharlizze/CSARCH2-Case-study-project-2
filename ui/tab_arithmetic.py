@@ -53,5 +53,13 @@ def render_arithmetic_tab() -> None:
             st.write("Binary:", result.binary_spaced)
             st.write("Hexadecimal:", result.hexadecimal)
             st.write("Decimal:", result.decimal)
+            if result.special_case:
+                st.write("Special case:", result.special_case)
+            if result.steps:
+                st.markdown("**Step-by-step solution**")
+                for step in result.steps:
+                    st.write(step)
         except NotImplementedError:
             st.info("Placeholder: `core.arithmetic.perform_grs_arithmetic` is not implemented yet.")
+        except ValueError as error:
+            st.error(str(error))
