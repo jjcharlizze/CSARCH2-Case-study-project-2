@@ -26,8 +26,8 @@ def render_rounding_tab() -> None:
         )
 
     target_digits = st.number_input(
-        "Target Digits / Bits",
-        min_value=0,
+        "Target Significant Digits / Bits",
+        min_value=1,
         max_value=64,
         value=4,
         step=1,
