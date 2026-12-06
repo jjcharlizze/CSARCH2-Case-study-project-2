@@ -45,5 +45,6 @@ def render_rounding_tab() -> None:
             st.write("Round-up:", result.round_up)
             st.write("Round-down:", result.round_down)
             st.write("Round-to-nearest (ties-to-even):", result.round_to_nearest_ties_to_even)
-        except NotImplementedError:
-            st.info("Placeholder: `core.rounding.round_value` is not implemented yet.")
+        except ValueError as exc:
+            st.error(str(exc))
+            return
