@@ -7,8 +7,8 @@
 - Neyra, Kristina Roma
 - Pangan, Aaliyah Maxine Rochelle
 
-## Video Walkthrough (5–8 mins)
-[YouTube URL]
+## Video Walkthrough
+https://youtu.be/lrSt1EzUFdo
 
 ## Screenshots (Test Cases)
 
@@ -38,22 +38,22 @@
 <summary><b>Feature 2: Rounding Methods</b></summary>
 
 #### Normal Cases
-| Format  | Input          | Target Sig. Digits / Bits | Result                                                    |
-| ------- | -------------- | ------------------------- | --------------------------------------------------------- |
-| Decimal | `3.14159`      | `4`                       | <img src="screenshots/round_dec_pos.png" width="350">     |
-| Decimal | `-0.7783`      | `2`                       | <img src="screenshots/round_dec_neg.png" width="350">     |
-| Binary  | `0.100101110`  | `7`                       | <img src="screenshots/round_bin_pos.png" width="350">     |
-| Decimal | `1234`         | `2`                       | <img src="screenshots/round_dec_int.png" width="350">     |
+| Format  | Input         | Target Sig. Digits / Bits | Result                                                |
+| ------- | ------------- | ------------------------- | ----------------------------------------------------- |
+| Decimal | `3.14159`     | `4`                       | <img src="screenshots/round_dec_pos.png" width="350"> |
+| Decimal | `-0.7783`     | `2`                       | <img src="screenshots/round_dec_neg.png" width="350"> |
+| Binary  | `0.100101110` | `7`                       | <img src="screenshots/round_bin_pos.png" width="350"> |
+| Decimal | `1234`        | `2`                       | <img src="screenshots/round_dec_int.png" width="350"> |
 
 #### Special & Edge Cases
-| Case                              | Format  | Input         | Target Sig. Digits / Bits | Result                                                        |
-| --------------------------------- | ------- | ------------- | ------------------------- | ------------------------------------------------------------- |
-| Halfway tie (odd kept digit)      | Decimal | `1.55`        | `2`                       | <img src="screenshots/round_tie_odd.png" width="350">         |
-| Halfway tie (even kept digit)     | Decimal | `1.45`        | `2`                       | <img src="screenshots/round_tie_even.png" width="350">        |
-| Negative halfway tie              | Decimal | `-1.55`       | `2`                       | <img src="screenshots/round_tie_neg.png" width="350">         |
-| Binary halfway tie                | Binary  | `0.100101010` | `7`                       | <img src="screenshots/round_bin_tie.png" width="350">         |
-| Trailing-zero padding             | Decimal | `1.5`         | `3`                       | <img src="screenshots/round_pad_zeros.png" width="350">       |
-| Zero                              | Decimal | `0.00`        | `2`                       | <img src="screenshots/round_zero.png" width="350">            |
+| Case                          | Format  | Input         | Target Sig. Digits / Bits | Result                                                  |
+| ----------------------------- | ------- | ------------- | ------------------------- | ------------------------------------------------------- |
+| Halfway tie (odd kept digit)  | Decimal | `1.55`        | `2`                       | <img src="screenshots/round_tie_odd.png" width="350">   |
+| Halfway tie (even kept digit) | Decimal | `1.45`        | `2`                       | <img src="screenshots/round_tie_even.png" width="350">  |
+| Negative halfway tie          | Decimal | `-1.55`       | `2`                       | <img src="screenshots/round_tie_neg.png" width="350">   |
+| Binary halfway tie            | Binary  | `0.100101010` | `7`                       | <img src="screenshots/round_bin_tie.png" width="350">   |
+| Trailing-zero padding         | Decimal | `1.5`         | `3`                       | <img src="screenshots/round_pad_zeros.png" width="350"> |
+| Zero                          | Decimal | `0.00`        | `2`                       | <img src="screenshots/round_zero.png" width="350">      |
 
 </details>
 
